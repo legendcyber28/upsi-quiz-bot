@@ -74,7 +74,7 @@ def send_poll(chat_id, q, anonymous=False, open_period=OPEN_PERIOD):
         "is_anonymous": anonymous,
         "open_period": open_period,
     }
-    expl = q.get("explanation") or ""
+    expl = expl_for(q)
     tag = f" [{q['paper']}, Q{q['qno']}]"
     if len(expl) + len(tag) > 200:
         expl = expl[: 200 - len(tag)].rstrip() + tag
@@ -174,6 +174,16 @@ def slot_night(state, qs):
     post_quiz(state, qs, CHAT_ID, POLLS_PER_QUIZ, anonymous=False, slot="night")
 
 
+HINDI_SECTIONS = {"General Hindi"}
+
+
+def expl_for(q):
+    """Hindi section -> Hindi explanation; other subjects -> English (Hindi legal terms kept)."""
+    if q["section"] in HINDI_SECTIONS:
+        return (q.get("explanation") or "").strip()
+    return (q.get("explanation_en") or q.get("explanation") or "").strip()
+
+
 def _ref(q):
     paper = q["paper"].replace("UP Police SI 2026, ", "").replace(" Mar", " March")
     return f"UP SI 2026 | {paper} | Q{q['qno']}"
@@ -181,7 +191,7 @@ def _ref(q):
 
 def _block(n, q):
     opts = "\n".join(f"({k}) {o}" for k, o in zip("कखगघ", q["options"]))
-    expl = (q.get("explanation") or "").strip()
+    expl = expl_for(q)
     if len(expl) > 220:
         expl = expl[:217].rstrip() + "..."
     return (f"Q{n}. {q['q']}\n{opts}\n\n"
@@ -247,6 +257,29 @@ def slot_oneliners(state, qs):
                 "2. ब्याज में पहले मिश्रधन − मूलधन देखो, सूत्र की ज़रूरत नहीं पड़ती।\n\n"
                 "कल का revision प्रश्न: आज के किसी एक गलत हुए प्रश्न का सही उत्तर याद करके आना।")
     send_message(CHAT_ID, revision[:4000])
+
+
+def slot_rapid(state, qs):
+    """5-minute rapid fire: 5 short polls, wrong-answer questions first."""
+    send_message(CHAT_ID, "⚡ *5-MINUTE RAPID FIRE*\n5 sawaal, 5 minute. Pehle wahi jo pehle galat hue the.")
+    picked = []
+    for uid, wrong in state.get("wrong", {}).items():
+        for qid in wrong[-5:]:
+            q = next((x for x in qs if x["id"] == qid), None)
+            if q and len(q["q"]) <= 200 and all(len(o) <= 60 for o in q["options"]):
+                picked.append(q)
+    if len(picked) < 5:
+        usable = [q for q in pollable(qs) if len(q["q"]) <= 200 and all(len(o) <= 60 for o in q["options"])]
+        day = date.today().toordinal()
+        start = (day * 11) % max(1, len(usable) - 5)
+        for q in usable[start:start + 5]:
+            if q not in picked:
+                picked.append(q)
+    for q in picked[:5]:
+        res = send_poll(CHAT_ID, q, anonymous=False, open_period=300)
+        if res.get("ok"):
+            state.setdefault("polls", {})[res["result"]["poll"]["id"]] = q["id"]
+        time.sleep(1)
 
 
 # ---------------------------------------------------------------- commands
@@ -479,6 +512,8 @@ def main():
         slot_night(state, qs)
     elif slot == "oneliners":
         slot_oneliners(state, qs)
+    elif slot == "rapid":
+        slot_rapid(state, qs)
     else:
         log("nothing to do for", mode, slot)
         return 0
