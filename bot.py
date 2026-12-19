@@ -445,6 +445,12 @@ def handle_update(state, qs, upd):
         q = usable[date.today().toordinal() % len(usable)]
         send_message(chat_id, f"📌 {q['q'][:150]}\n➡️ *{q['options'][q['correct']]}*\n[{q['paper']}, Q{q['qno']}]")
     elif cmd in ("/quiz", "/mock"):
+        # Posting a burst of polls is restricted to private chat or an allow-listed admin,
+        # so a group member cannot spam the group with quizzes.
+        chat_type = msg["chat"].get("type")
+        if chat_type != "private" and uid not in ADMIN_IDS:
+            send_message(chat_id, "Quiz group me nahi, mujhe private me /quiz bhejo — warna group spam ho jayega.")
+            return
         n = 10 if cmd == "/quiz" else 20
         period = 900 if cmd == "/quiz" else 1200
         if cmd == "/mock":
