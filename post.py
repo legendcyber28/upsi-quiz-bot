@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Post the daily UP SI Hindi quiz poll to a Telegram group.
 
-Runs from GitHub Actions on a schedule (03:00 UTC = 08:30 IST, 16:30 UTC = 22:00 IST).
+Runs from GitHub Actions on a schedule (02:30 UTC = 08:00 IST, 13:30 UTC = 19:00 IST).
 Cron fires ~15 minutes early; this script waits until the exact target minute,
-then sends a native Telegram quiz poll (tap an option, bot marks it right/wrong).
+then sends native Telegram quiz polls (tap an option, bot marks it right/wrong).
 
 Env:
   BOT_TOKEN       bot token (repo secret)
@@ -11,7 +11,7 @@ Env:
   SLOT            morning | night | auto (default auto, by UTC hour)
   FORCE_NOW       1 = post immediately, no waiting (test runs)
   POLLS_PER_SLOT  how many polls to post in this slot (default 1)
-  OPEN_PERIOD     seconds after which the poll closes (default 600)
+  OPEN_PERIOD     seconds after which the poll closes (default 900)
 """
 import json
 import os
@@ -25,9 +25,9 @@ CHAT_ID = os.environ["CHAT_ID"]
 SLOT = os.environ.get("SLOT", "auto").strip().lower()
 FORCE_NOW = os.environ.get("FORCE_NOW", "0") == "1"
 POLLS = int(os.environ.get("POLLS_PER_SLOT", "1"))
-OPEN_PERIOD = int(os.environ.get("OPEN_PERIOD", "600"))
+OPEN_PERIOD = int(os.environ.get("OPEN_PERIOD", "900"))
 
-TARGETS = {"morning": (3, 0), "night": (16, 30)}  # UTC
+TARGETS = {"morning": (2, 30), "night": (13, 30)}  # UTC
 
 
 def log(*a):
@@ -58,7 +58,7 @@ def send_poll(question):
 def main():
     slot = SLOT
     if slot not in TARGETS:
-        slot = "morning" if datetime.now(timezone.utc).hour < 12 else "night"
+        slot = "morning" if datetime.now(timezone.utc).hour < 8 else "night"
 
     now = datetime.now(timezone.utc)
     hh, mm = TARGETS[slot]
