@@ -1,0 +1,953 @@
+{
+ "paper": "UP Police SI 2026, 14 Mar, Shift 1",
+ "sources": [
+  "utpaper.in",
+  "examabhyas.in"
+ ],
+ "note": "memory-based paper; answers are candidate-review verified, not an official UPPRPB key",
+ "counts": {
+  "conflict": 4,
+  "two-source-agree": 144,
+  "unmatched": 12
+ },
+ "questions": [
+  {
+   "qno": 1,
+   "status": "two-source-agree",
+   "utpaper": "A जब भी आप आओ, मुझसे मिलो।",
+   "examabhyas": "जब भी आप आओ, मुझसे मिलो।"
+  },
+  {
+   "qno": 2,
+   "status": "two-source-agree",
+   "utpaper": "A पुरुषवाचक सर्वनाम",
+   "examabhyas": "पुरुषवाचक सर्वनाम"
+  },
+  {
+   "qno": 3,
+   "status": "two-source-agree",
+   "utpaper": "B अवसरवादी",
+   "examabhyas": "अवसरवादी"
+  },
+  {
+   "qno": 4,
+   "status": "two-source-agree",
+   "utpaper": "C डर से शरीर काँपना",
+   "examabhyas": "डर से शरीर काँपना"
+  },
+  {
+   "qno": 5,
+   "status": "two-source-agree",
+   "utpaper": "C पूर्ण विराम",
+   "examabhyas": "पूर्ण विराम"
+  },
+  {
+   "qno": 6,
+   "status": "two-source-agree",
+   "utpaper": "A अनिश्चयवाचक सर्वनाम",
+   "examabhyas": "अनिश्चयवाचक सर्वनाम"
+  },
+  {
+   "qno": 7,
+   "status": "two-source-agree",
+   "utpaper": "D बेईमानी की थी इसीलिए चुनाव हार गया।",
+   "examabhyas": "बेईमानी की थी इसीलिए चुनाव हार गया।"
+  },
+  {
+   "qno": 8,
+   "status": "two-source-agree",
+   "utpaper": "B चित्रलेखा",
+   "examabhyas": "चित्रलेखा"
+  },
+  {
+   "qno": 9,
+   "status": "two-source-agree",
+   "utpaper": "C बिलकुल अनपढ़",
+   "examabhyas": "बिलकुल अनपढ़"
+  },
+  {
+   "qno": 10,
+   "status": "two-source-agree",
+   "utpaper": "C दुष्ट व्यक्ति का प्रेम अस्थिर होता है।",
+   "examabhyas": "दुष्ट व्यक्ति का प्रेम अस्थिर होता है।"
+  },
+  {
+   "qno": 11,
+   "status": "two-source-agree",
+   "utpaper": "A अनुप्रास",
+   "examabhyas": "अनुप्रास"
+  },
+  {
+   "qno": 12,
+   "status": "two-source-agree",
+   "utpaper": "C मंजुल भगत",
+   "examabhyas": "मंजुल भगत"
+  },
+  {
+   "qno": 13,
+   "status": "two-source-agree",
+   "utpaper": "B मौत",
+   "examabhyas": "मौत"
+  },
+  {
+   "qno": 14,
+   "status": "two-source-agree",
+   "utpaper": "C लालसा",
+   "examabhyas": "लालसा"
+  },
+  {
+   "qno": 15,
+   "status": "two-source-agree",
+   "utpaper": "A हेतु-हेतुमद् भूतकाल",
+   "examabhyas": "हेतु-हेतुमद् भूतकाल"
+  },
+  {
+   "qno": 16,
+   "status": "two-source-agree",
+   "utpaper": "D कालवाचक क्रियाविशेषण",
+   "examabhyas": "कालवाचक क्रियाविशेषण"
+  },
+  {
+   "qno": 17,
+   "status": "two-source-agree",
+   "utpaper": "A मन शुद्ध है तो सब ठीक है।",
+   "examabhyas": "मन शुद्ध है तो सब ठीक है।"
+  },
+  {
+   "qno": 18,
+   "status": "two-source-agree",
+   "utpaper": "D इ + ऊ",
+   "examabhyas": "इ + ऊ"
+  },
+  {
+   "qno": 19,
+   "status": "two-source-agree",
+   "utpaper": "C उसने प्राणों की बाज़ी लगा दी।",
+   "examabhyas": "उसने प्राणों की बाज़ी लगा दी।"
+  },
+  {
+   "qno": 20,
+   "status": "two-source-agree",
+   "utpaper": "C गिरिजाकुमार माथुर",
+   "examabhyas": "गिरिजाकुमार माथुर"
+  },
+  {
+   "qno": 21,
+   "status": "two-source-agree",
+   "utpaper": "D कैलाश वाजपेयी",
+   "examabhyas": "कैलाश वाजपेयी"
+  },
+  {
+   "qno": 22,
+   "status": "two-source-agree",
+   "utpaper": "D सहिष्णु",
+   "examabhyas": "सहिष्णु"
+  },
+  {
+   "qno": 23,
+   "status": "two-source-agree",
+   "utpaper": "C श्वास",
+   "examabhyas": "श्वास"
+  },
+  {
+   "qno": 24,
+   "status": "two-source-agree",
+   "utpaper": "A क्रिया विशेषण",
+   "examabhyas": "क्रिया विशेषण"
+  },
+  {
+   "qno": 25,
+   "status": "two-source-agree",
+   "utpaper": "A संकेतवाचक",
+   "examabhyas": "संकेतवाचक"
+  },
+  {
+   "qno": 26,
+   "status": "two-source-agree",
+   "utpaper": "B एकादश",
+   "examabhyas": "एकादश"
+  },
+  {
+   "qno": 27,
+   "status": "two-source-agree",
+   "utpaper": "B परिमाणवाचक",
+   "examabhyas": "परिमाणवाचक"
+  },
+  {
+   "qno": 28,
+   "status": "two-source-agree",
+   "utpaper": "A सु + अल्प",
+   "examabhyas": "सु + अल्प"
+  },
+  {
+   "qno": 29,
+   "status": "two-source-agree",
+   "utpaper": "A वाह वाह, बहुत अच्छा काम किया है राधा ने।",
+   "examabhyas": "वाह वाह, बहुत अच्छा काम किया है राधा ने।"
+  },
+  {
+   "qno": 30,
+   "status": "two-source-agree",
+   "utpaper": "A जिसका वर्णन या विवेचन न किया जा सके",
+   "examabhyas": "जिसका वर्णन या विवेचन न किया जा सके"
+  },
+  {
+   "qno": 31,
+   "status": "two-source-agree",
+   "utpaper": "B यह सारा काम तुमने किया है।",
+   "examabhyas": "यह सारा काम तुमने किया है।"
+  },
+  {
+   "qno": 32,
+   "status": "two-source-agree",
+   "utpaper": "C अर्क",
+   "examabhyas": "अर्क"
+  },
+  {
+   "qno": 33,
+   "status": "two-source-agree",
+   "utpaper": "A केदारनाथ सिंह",
+   "examabhyas": "केदारनाथ सिंह"
+  },
+  {
+   "qno": 34,
+   "status": "two-source-agree",
+   "utpaper": "B अनुप्रास",
+   "examabhyas": "अनुप्रास"
+  },
+  {
+   "qno": 35,
+   "status": "two-source-agree",
+   "utpaper": "B निर्विकार",
+   "examabhyas": "निर्विकार"
+  },
+  {
+   "qno": 36,
+   "status": "two-source-agree",
+   "utpaper": "B वह दूसरों के दोष देखता रहता है।",
+   "examabhyas": "वह दूसरों के दोष देखता रहता है।"
+  },
+  {
+   "qno": 37,
+   "status": "two-source-agree",
+   "utpaper": "A आत्मनिरीक्षण करना",
+   "examabhyas": "आत्मनिरीक्षण करना"
+  },
+  {
+   "qno": 38,
+   "status": "two-source-agree",
+   "utpaper": "D ईर्ष्या के वश में होने पर",
+   "examabhyas": "ईर्ष्या के वश में होने पर"
+  },
+  {
+   "qno": 39,
+   "status": "conflict",
+   "utpaper": "A दुर्",
+   "examabhyas": "पर"
+  },
+  {
+   "qno": 40,
+   "status": "two-source-agree",
+   "utpaper": "C ईर्ष्या भाव के कारण",
+   "examabhyas": "ईर्ष्या भाव के कारण"
+  },
+  {
+   "qno": 41,
+   "status": "two-source-agree",
+   "utpaper": "धारा 66C",
+   "examabhyas": "धारा 66C"
+  },
+  {
+   "qno": 42,
+   "status": "two-source-agree",
+   "utpaper": "संविधान का अनुच्छेद 235",
+   "examabhyas": "संविधान का अनुच्छेद 235"
+  },
+  {
+   "qno": 43,
+   "status": "two-source-agree",
+   "utpaper": "सेरीकल्चर",
+   "examabhyas": "सेरीकल्चर"
+  },
+  {
+   "qno": 44,
+   "status": "two-source-agree",
+   "utpaper": "2010",
+   "examabhyas": "2010"
+  },
+  {
+   "qno": 45,
+   "status": "two-source-agree",
+   "utpaper": "केशवानंद भारती बनाम केरल राज्य",
+   "examabhyas": "केशवानंद भारती बनाम केरल राज्य"
+  },
+  {
+   "qno": 46,
+   "status": "two-source-agree",
+   "utpaper": "वन्यजीव और इसके व्युत्पन्न उत्पादों के शिकार, तस्करी और अवैध व्यापार को नियंत्रित करना",
+   "examabhyas": "वन्यजीव और इसके व्युत्पन्न उत्पादों के शिकार, तस्करी और अवैध व्यापार को नियंत्रित करना"
+  },
+  {
+   "qno": 47,
+   "status": "two-source-agree",
+   "utpaper": "पापावर सोम्निफेरम",
+   "examabhyas": "पापावर सोम्निफेरम"
+  },
+  {
+   "qno": 48,
+   "status": "two-source-agree",
+   "utpaper": "डॉ. बी.आर. अम्बेडकर",
+   "examabhyas": "डॉ. बी.आर. अम्बेडकर"
+  },
+  {
+   "qno": 49,
+   "status": "two-source-agree",
+   "utpaper": "जिंक",
+   "examabhyas": "जिंक"
+  },
+  {
+   "qno": 50,
+   "status": "two-source-agree",
+   "utpaper": "नियामक टी कोशिकाएँ",
+   "examabhyas": "नियामक टी कोशिकाएँ"
+  },
+  {
+   "qno": 51,
+   "status": "two-source-agree",
+   "utpaper": "18 वर्ष",
+   "examabhyas": "18 वर्ष"
+  },
+  {
+   "qno": 52,
+   "status": "two-source-agree",
+   "utpaper": "6 महीने के भीतर",
+   "examabhyas": "6 महीने के भीतर"
+  },
+  {
+   "qno": 53,
+   "status": "two-source-agree",
+   "utpaper": "गुरु गोबिंद सिंह द्वारा, खालसा",
+   "examabhyas": "गुरु गोबिंद सिंह द्वारा, खालसा"
+  },
+  {
+   "qno": 54,
+   "status": "two-source-agree",
+   "utpaper": "5 वर्ष",
+   "examabhyas": "5 वर्ष"
+  },
+  {
+   "qno": 55,
+   "status": "two-source-agree",
+   "utpaper": "सामाजिक न्याय और अधिकारिता मंत्रालय",
+   "examabhyas": "सामाजिक न्याय और अधिकारिता मंत्रालय"
+  },
+  {
+   "qno": 56,
+   "status": "two-source-agree",
+   "utpaper": "पुलिस महानिदेशक (DGP)",
+   "examabhyas": "पुलिस महानिदेशक (DGP)"
+  },
+  {
+   "qno": 57,
+   "status": "two-source-agree",
+   "utpaper": "खतरनाक अपशिष्ट (प्रबंधन, हैंडलिंग और सीमापार आवाजाही) नियम, 2008",
+   "examabhyas": "खतरनाक अपशिष्ट (प्रबंधन, हैंडलिंग और सीमापार आवाजाही) नियम, 2008"
+  },
+  {
+   "qno": 58,
+   "status": "two-source-agree",
+   "utpaper": "6 महीने",
+   "examabhyas": "6 महीने"
+  },
+  {
+   "qno": 59,
+   "status": "two-source-agree",
+   "utpaper": "3 चरण",
+   "examabhyas": "3 चरण"
+  },
+  {
+   "qno": 60,
+   "status": "conflict",
+   "utpaper": "केंद्रीय वित्त मंत्री",
+   "examabhyas": "RBI के गवर्नर"
+  },
+  {
+   "qno": 61,
+   "status": "two-source-agree",
+   "utpaper": "न्यूज़ीलैंड",
+   "examabhyas": "न्यूज़ीलैंड"
+  },
+  {
+   "qno": 62,
+   "status": "two-source-agree",
+   "utpaper": "सार्वजनिक लेखा समिति",
+   "examabhyas": "सार्वजनिक लेखा समिति"
+  },
+  {
+   "qno": 63,
+   "status": "two-source-agree",
+   "utpaper": "राज्य अपहरण का सिद्धांत",
+   "examabhyas": "राज्य अपहरण का सिद्धांत"
+  },
+  {
+   "qno": 64,
+   "status": "two-source-agree",
+   "utpaper": "मक्का",
+   "examabhyas": "मक्का"
+  },
+  {
+   "qno": 65,
+   "status": "two-source-agree",
+   "utpaper": "कठोर दायित्व के अपराध",
+   "examabhyas": "कठोर दायित्व के अपराध"
+  },
+  {
+   "qno": 66,
+   "status": "two-source-agree",
+   "utpaper": "राष्ट्रीय विकास परिषद",
+   "examabhyas": "राष्ट्रीय विकास परिषद"
+  },
+  {
+   "qno": 67,
+   "status": "two-source-agree",
+   "utpaper": "संविधान विधायी, कार्यपालिका और न्यायपालिका की शाखाओं के बीच जाँच और संतुलन के एक प्रणाली की अनुमति देता है।",
+   "examabhyas": "संविधान विधायी, कार्यपालिका और न्यायपालिका की शाखाओं के बीच जाँच और संतुलन की एक प्रणाली की अनुमति देता है।",
+   "note": "wording/spacing difference only"
+  },
+  {
+   "qno": 68,
+   "status": "two-source-agree",
+   "utpaper": "संसद की पुनःबैठक से 6 सप्ताह",
+   "examabhyas": "संसद की पुनः बैठक से 6 सप्ताह",
+   "note": "wording/spacing difference only"
+  },
+  {
+   "qno": 69,
+   "status": "two-source-agree",
+   "utpaper": "अंडवाही नलिका",
+   "examabhyas": "अंडवाही नलिका"
+  },
+  {
+   "qno": 70,
+   "status": "two-source-agree",
+   "utpaper": "हिस्टामाइन",
+   "examabhyas": "हिस्टामाइन"
+  },
+  {
+   "qno": 71,
+   "status": "two-source-agree",
+   "utpaper": "धारा 398",
+   "examabhyas": "धारा 398"
+  },
+  {
+   "qno": 72,
+   "status": "two-source-agree",
+   "utpaper": "जानकारी तक सार्वजनिक पहुँच को अवरुद्ध करने के लिए निर्देश जारी करने की शक्ति",
+   "examabhyas": "जानकारी तक सार्वजनिक पहुँच को अवरुद्ध करने के लिए निर्देश जारी करने की शक्ति"
+  },
+  {
+   "qno": 73,
+   "status": "two-source-agree",
+   "utpaper": "आयकर अधिनियम, 1961",
+   "examabhyas": "आयकर अधिनियम, 1961"
+  },
+  {
+   "qno": 74,
+   "status": "two-source-agree",
+   "utpaper": "6 महीने",
+   "examabhyas": "6 महीने"
+  },
+  {
+   "qno": 75,
+   "status": "two-source-agree",
+   "utpaper": "भूमि अधिग्रहण, पुनर्वास और पुनर्स्थापन में उचित मुआवजे और पारदर्शिता का अधिकार अधिनियम",
+   "examabhyas": "भूमि अधिग्रहण, पुनर्वास और पुनर्स्थापन में उचित मुआवजे और पारदर्शिता का अधिकार अधिनियम"
+  },
+  {
+   "qno": 76,
+   "status": "two-source-agree",
+   "utpaper": "2015",
+   "examabhyas": "2015"
+  },
+  {
+   "qno": 77,
+   "status": "two-source-agree",
+   "utpaper": "स्ट्रैटोपॉज़",
+   "examabhyas": "स्ट्रैटोपॉज़"
+  },
+  {
+   "qno": 78,
+   "status": "two-source-agree",
+   "utpaper": "यह अस्पष्ट, अत्यधिक व्यापक था और संवैधानिक रूप से अनुमत प्रतिबंधों से परे अभिव्यक्ति की स्वतंत्रता को सीमित करता था।",
+   "examabhyas": "यह अस्पष्ट, अत्यधिक व्यापक था और संवैधानिक रूप से अनुमत प्रतिबंधों से परे अभिव्यक्ति की स्वतंत्रता को सीमित करता था।"
+  },
+  {
+   "qno": 79,
+   "status": "two-source-agree",
+   "utpaper": "गूगल ड्राइव",
+   "examabhyas": "गूगल ड्राइव"
+  },
+  {
+   "qno": 80,
+   "status": "two-source-agree",
+   "utpaper": "रिपीटर",
+   "examabhyas": "रिपीटर"
+  },
+  {
+   "qno": 81,
+   "status": "two-source-agree",
+   "utpaper": "2,700 रुपये",
+   "examabhyas": "2,700 रुपये"
+  },
+  {
+   "qno": 82,
+   "status": "two-source-agree",
+   "utpaper": "0.03",
+   "examabhyas": "0.03"
+  },
+  {
+   "qno": 83,
+   "status": "two-source-agree",
+   "utpaper": "72900",
+   "examabhyas": "72900"
+  },
+  {
+   "qno": 84,
+   "status": "two-source-agree",
+   "utpaper": "पूर्व",
+   "examabhyas": "पूर्व"
+  },
+  {
+   "qno": 85,
+   "status": "two-source-agree",
+   "utpaper": "1003",
+   "examabhyas": "1003"
+  },
+  {
+   "qno": 86,
+   "status": "unmatched"
+  },
+  {
+   "qno": 87,
+   "status": "two-source-agree",
+   "utpaper": "35 मीटर",
+   "examabhyas": "35 मीटर"
+  },
+  {
+   "qno": 88,
+   "status": "two-source-agree",
+   "utpaper": "9 शंकु",
+   "examabhyas": "9 शंकु"
+  },
+  {
+   "qno": 89,
+   "status": "two-source-agree",
+   "utpaper": "2022",
+   "examabhyas": "2022"
+  },
+  {
+   "qno": 90,
+   "status": "two-source-agree",
+   "utpaper": "2200 मी",
+   "examabhyas": "2200 मी"
+  },
+  {
+   "qno": 91,
+   "status": "two-source-agree",
+   "utpaper": "DOMINANT",
+   "examabhyas": "DOMINANT"
+  },
+  {
+   "qno": 92,
+   "status": "two-source-agree",
+   "utpaper": "50 रुपये का लाभ",
+   "examabhyas": "50 रुपये का लाभ"
+  },
+  {
+   "qno": 93,
+   "status": "two-source-agree",
+   "utpaper": "462 : 1",
+   "examabhyas": "462 : 1"
+  },
+  {
+   "qno": 94,
+   "status": "conflict",
+   "utpaper": "3 बार",
+   "examabhyas": "2 बार"
+  },
+  {
+   "qno": 95,
+   "status": "two-source-agree",
+   "utpaper": "48.72%",
+   "examabhyas": "48.72%"
+  },
+  {
+   "qno": 96,
+   "status": "two-source-agree",
+   "utpaper": "5,280 रुपये",
+   "examabhyas": "5,280 रुपये"
+  },
+  {
+   "qno": 97,
+   "status": "two-source-agree",
+   "utpaper": "रुपये 16,000",
+   "examabhyas": "रुपये 16,000"
+  },
+  {
+   "qno": 98,
+   "status": "two-source-agree",
+   "utpaper": "229",
+   "examabhyas": "229"
+  },
+  {
+   "qno": 99,
+   "status": "two-source-agree",
+   "utpaper": "625 मीटर",
+   "examabhyas": "625 मीटर"
+  },
+  {
+   "qno": 100,
+   "status": "unmatched"
+  },
+  {
+   "qno": 101,
+   "status": "unmatched"
+  },
+  {
+   "qno": 102,
+   "status": "two-source-agree",
+   "utpaper": "30",
+   "examabhyas": "30"
+  },
+  {
+   "qno": 103,
+   "status": "two-source-agree",
+   "utpaper": "25/54",
+   "examabhyas": "25/54"
+  },
+  {
+   "qno": 104,
+   "status": "two-source-agree",
+   "utpaper": "GRANITE",
+   "examabhyas": "GRANITE"
+  },
+  {
+   "qno": 105,
+   "status": "two-source-agree",
+   "utpaper": "5,100 रुपये",
+   "examabhyas": "5,100 रुपये"
+  },
+  {
+   "qno": 106,
+   "status": "two-source-agree",
+   "utpaper": "3 : 8",
+   "examabhyas": "3 : 8"
+  },
+  {
+   "qno": 107,
+   "status": "two-source-agree",
+   "utpaper": "7",
+   "examabhyas": "7"
+  },
+  {
+   "qno": 108,
+   "status": "two-source-agree",
+   "utpaper": "Q",
+   "examabhyas": "Q"
+  },
+  {
+   "qno": 109,
+   "status": "two-source-agree",
+   "utpaper": "3,360 रुपये",
+   "examabhyas": "3,360 रुपये"
+  },
+  {
+   "qno": 110,
+   "status": "two-source-agree",
+   "utpaper": "RADAR",
+   "examabhyas": "RADAR"
+  },
+  {
+   "qno": 111,
+   "status": "unmatched"
+  },
+  {
+   "qno": 112,
+   "status": "two-source-agree",
+   "utpaper": "75",
+   "examabhyas": "75"
+  },
+  {
+   "qno": 113,
+   "status": "unmatched"
+  },
+  {
+   "qno": 114,
+   "status": "two-source-agree",
+   "utpaper": "5 किमी",
+   "examabhyas": "5 किमी"
+  },
+  {
+   "qno": 115,
+   "status": "two-source-agree",
+   "utpaper": "HTI",
+   "examabhyas": "HTI"
+  },
+  {
+   "qno": 116,
+   "status": "unmatched"
+  },
+  {
+   "qno": 117,
+   "status": "unmatched"
+  },
+  {
+   "qno": 118,
+   "status": "two-source-agree",
+   "utpaper": "12,484.8 रुपये",
+   "examabhyas": "12,484.8 रुपये"
+  },
+  {
+   "qno": 119,
+   "status": "two-source-agree",
+   "utpaper": "1,625 रुपये",
+   "examabhyas": "1,625 रुपये"
+  },
+  {
+   "qno": 120,
+   "status": "two-source-agree",
+   "utpaper": "181QV",
+   "examabhyas": "181QV"
+  },
+  {
+   "qno": 121,
+   "status": "unmatched"
+  },
+  {
+   "qno": 122,
+   "status": "two-source-agree",
+   "utpaper": "25 : 17",
+   "examabhyas": "25:17"
+  },
+  {
+   "qno": 123,
+   "status": "unmatched"
+  },
+  {
+   "qno": 124,
+   "status": "conflict",
+   "utpaper": "10947",
+   "examabhyas": "10303"
+  },
+  {
+   "qno": 125,
+   "status": "two-source-agree",
+   "utpaper": "बहन",
+   "examabhyas": "बहन"
+  },
+  {
+   "qno": 126,
+   "status": "two-source-agree",
+   "utpaper": "49,000 रुपये",
+   "examabhyas": "49,000 रुपये"
+  },
+  {
+   "qno": 127,
+   "status": "two-source-agree",
+   "utpaper": "MFNYVI",
+   "examabhyas": "MFNYVI"
+  },
+  {
+   "qno": 128,
+   "status": "two-source-agree",
+   "utpaper": "22",
+   "examabhyas": "22"
+  },
+  {
+   "qno": 129,
+   "status": "two-source-agree",
+   "utpaper": "दक्षिण-पूर्व",
+   "examabhyas": "दक्षिण-पूर्व"
+  },
+  {
+   "qno": 130,
+   "status": "two-source-agree",
+   "utpaper": "Q < P",
+   "examabhyas": "Q < P"
+  },
+  {
+   "qno": 131,
+   "status": "two-source-agree",
+   "utpaper": "(E, G, J)",
+   "examabhyas": "(E, G, J)"
+  },
+  {
+   "qno": 132,
+   "status": "two-source-agree",
+   "utpaper": "685",
+   "examabhyas": "685"
+  },
+  {
+   "qno": 133,
+   "status": "two-source-agree",
+   "utpaper": "UR",
+   "examabhyas": "UR"
+  },
+  {
+   "qno": 134,
+   "status": "unmatched"
+  },
+  {
+   "qno": 135,
+   "status": "two-source-agree",
+   "utpaper": "U11",
+   "examabhyas": "U11"
+  },
+  {
+   "qno": 136,
+   "status": "two-source-agree",
+   "utpaper": "7-3-20-22-10",
+   "examabhyas": "7-3-20-22-10"
+  },
+  {
+   "qno": 137,
+   "status": "two-source-agree",
+   "utpaper": "मंगलवार",
+   "examabhyas": "मंगलवार"
+  },
+  {
+   "qno": 138,
+   "status": "two-source-agree",
+   "utpaper": "7020",
+   "examabhyas": "7020"
+  },
+  {
+   "qno": 139,
+   "status": "two-source-agree",
+   "utpaper": "720",
+   "examabhyas": "720"
+  },
+  {
+   "qno": 140,
+   "status": "two-source-agree",
+   "utpaper": "136.8",
+   "examabhyas": "136.8"
+  },
+  {
+   "qno": 141,
+   "status": "two-source-agree",
+   "utpaper": "बेटा",
+   "examabhyas": "बेटा"
+  },
+  {
+   "qno": 142,
+   "status": "two-source-agree",
+   "utpaper": "L",
+   "examabhyas": "L"
+  },
+  {
+   "qno": 143,
+   "status": "two-source-agree",
+   "utpaper": "दामाद",
+   "examabhyas": "दामाद"
+  },
+  {
+   "qno": 144,
+   "status": "unmatched"
+  },
+  {
+   "qno": 145,
+   "status": "two-source-agree",
+   "utpaper": "10",
+   "examabhyas": "10"
+  },
+  {
+   "qno": 146,
+   "status": "two-source-agree",
+   "utpaper": "T % R # S",
+   "examabhyas": "T % R # S"
+  },
+  {
+   "qno": 147,
+   "status": "two-source-agree",
+   "utpaper": "52",
+   "examabhyas": "52"
+  },
+  {
+   "qno": 148,
+   "status": "two-source-agree",
+   "utpaper": "216",
+   "examabhyas": "216"
+  },
+  {
+   "qno": 149,
+   "status": "two-source-agree",
+   "utpaper": "0",
+   "examabhyas": "0"
+  },
+  {
+   "qno": 150,
+   "status": "two-source-agree",
+   "utpaper": "(23, 29, 31)",
+   "examabhyas": "(23, 29, 31)"
+  },
+  {
+   "qno": 151,
+   "status": "two-source-agree",
+   "utpaper": "61.54 किमी/घंटा",
+   "examabhyas": "61.54 किमी/घंटा"
+  },
+  {
+   "qno": 152,
+   "status": "two-source-agree",
+   "utpaper": "J10M13P16",
+   "examabhyas": "J10M13P16"
+  },
+  {
+   "qno": 153,
+   "status": "two-source-agree",
+   "utpaper": "163",
+   "examabhyas": "163"
+  },
+  {
+   "qno": 154,
+   "status": "two-source-agree",
+   "utpaper": "−6",
+   "examabhyas": "−6"
+  },
+  {
+   "qno": 155,
+   "status": "two-source-agree",
+   "utpaper": "नमक",
+   "examabhyas": "नमक"
+  },
+  {
+   "qno": 156,
+   "status": "unmatched"
+  },
+  {
+   "qno": 157,
+   "status": "two-source-agree",
+   "utpaper": "9573.25",
+   "examabhyas": "9573.25"
+  },
+  {
+   "qno": 158,
+   "status": "two-source-agree",
+   "utpaper": "283/105",
+   "examabhyas": "283/105"
+  },
+  {
+   "qno": 159,
+   "status": "two-source-agree",
+   "utpaper": "चाचा",
+   "examabhyas": "चाचा"
+  },
+  {
+   "qno": 160,
+   "status": "two-source-agree",
+   "utpaper": "RING - SKOI - GNIR",
+   "examabhyas": "RING - SKOI - GNIR"
+  }
+ ]
+}
