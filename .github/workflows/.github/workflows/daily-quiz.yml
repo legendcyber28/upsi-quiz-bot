@@ -1,0 +1,32 @@
+name: Daily UP SI quiz poll
+
+on:
+  schedule:
+    # 08:30 IST (03:00 UTC) and 22:00 IST (16:30 UTC).
+    # Cron fires 15 minutes early; post.py waits for the exact minute.
+    - cron: "15 3 * * *"
+    - cron: "15 16 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "morning | night | auto"
+        default: "auto"
+      force_now:
+        description: "1 = post right away (test run)"
+        default: "1"
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Post quiz poll
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          SLOT: ${{ github.event.inputs.slot || 'auto' }}
+          FORCE_NOW: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        run: python3 post.py
