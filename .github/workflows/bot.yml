@@ -1,0 +1,67 @@
+name: UP SI bot
+
+on:
+  schedule:
+    # All times UTC (IST = UTC+5:30)
+    - cron: "45 1 * * *"    # fires 07:15 UTC, bot waits for 08:00 IST quiz
+    - cron: "55 7 * * *"    # 13:25 IST one-liners
+    - cron: "45 12 * * *"   # fires 18:15 UTC, bot waits for 19:00 IST quiz
+    - cron: "*/5 * * * *"   # command poller
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "slot | poll"
+        default: "slot"
+      slot:
+        description: "morning | night | oneliners"
+        default: "morning"
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Decide what to run
+        id: what
+        env:
+          EVENT: ${{ github.event_name }}
+          IN_MODE: ${{ github.event.inputs.mode }}
+          IN_SLOT: ${{ github.event.inputs.slot }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "mode=$IN_MODE" >> "$GITHUB_OUTPUT"
+            echo "slot=$IN_SLOT" >> "$GITHUB_OUTPUT"
+          elif [ "$CRON" = "45 1 * * *" ]; then
+            echo "mode=slot" >> "$GITHUB_OUTPUT"; echo "slot=morning" >> "$GITHUB_OUTPUT"
+          elif [ "$CRON" = "45 12 * * *" ]; then
+            echo "mode=slot" >> "$GITHUB_OUTPUT"; echo "slot=night" >> "$GITHUB_OUTPUT"
+          elif [ "$CRON" = "55 7 * * *" ]; then
+            echo "mode=slot" >> "$GITHUB_OUTPUT"; echo "slot=oneliners" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=poll" >> "$GITHUB_OUTPUT"; echo "slot=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run bot
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          WAIT_UNTIL: ${{ (github.event.schedule == '45 1 * * *' && '02:30') || (github.event.schedule == '45 12 * * *' && '13:30') || '' }}
+        run: python3 bot.py "${{ steps.what.outputs.mode }}" "${{ steps.what.outputs.slot }}"
+
+      - name: Save state
+        run: |
+          if [ -f state.json ]; then
+            git config user.name "upsi-quiz-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add state.json
+            git diff --cached --quiet || git commit -m "state update $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push || echo "push skipped"
+          fi
