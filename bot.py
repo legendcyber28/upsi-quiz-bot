@@ -174,16 +174,79 @@ def slot_night(state, qs):
     post_quiz(state, qs, CHAT_ID, POLLS_PER_QUIZ, anonymous=False, slot="night")
 
 
+def _ref(q):
+    paper = q["paper"].replace("UP Police SI 2026, ", "").replace(" Mar", " March")
+    return f"UP SI 2026 | {paper} | Q{q['qno']}"
+
+
+def _block(n, q):
+    opts = "\n".join(f"({k}) {o}" for k, o in zip("कखगघ", q["options"]))
+    expl = (q.get("explanation") or "").strip()
+    if len(expl) > 220:
+        expl = expl[:217].rstrip() + "..."
+    return (f"Q{n}. {q['q']}\n{opts}\n\n"
+            f"✅ उत्तर: ({'कखगघ'[q['correct']]}) {q['options'][q['correct']]}\n\n"
+            f"💡 कारण: {expl}\n\n"
+            f"📌 {_ref(q)}")
+
+
 def slot_oneliners(state, qs):
-    usable = pollable(qs)
+    """Daily PYQ series: subject-wise sections, 2-4 messages, then quick revision."""
     day = date.today().toordinal()
-    start = (day * 5) % max(1, len(usable) - 20)
-    lines = ["📌 *Aaj ke 20 one-liners* (PYQ se)\n"]
-    for q in usable[start:start + 20]:
-        correct = q["options"][q["correct"]]
-        lines.append(f"• {q['q'][:120]} → *{correct}*  [{q['paper']}, Q{q['qno']}]")
-    text = "\n".join(lines)
-    send_message(CHAT_ID, text[:4000])
+    usable = pollable(qs)
+    sections = [("सामान्य हिंदी", "General Hindi"),
+                ("विधि, संविधान व सामान्य ज्ञान", "Law, Constitution & GK"),
+                ("संख्यात्मक व मानसिक योग्यता", "Numerical & Mental Ability"),
+                ("मानसिक अभिरुचि व तर्क", "Mental Aptitude & Reasoning")]
+    picked = []
+    for _, key in sections:
+        pool = [q for q in usable if q["section"] == key]
+        if not pool:
+            continue
+        start = (day * 3) % max(1, len(pool) - 5)
+        picked.append((key, pool[start:start + 5]))
+
+    header = ("📚 UPSI DAILY PYQ SERIES\n"
+              + "स्रोत: UP Police SI 2026 (memory-based paper) — single source\n")
+
+    n = 0
+    LIMIT = 3600
+    chunk = [header]
+    size = len(header)
+    for idx, ((title, _), group) in enumerate(zip(sections, [g for _, g in picked]), 1):
+        if not group:
+            continue
+        sec_head = f"━━━━━━━━━━━━━━━━\nSECTION {idx}: {title}\n"
+        if size + len(sec_head) > LIMIT:
+            send_message(CHAT_ID, "\n".join(chunk))
+            chunk, size = [], 0
+            time.sleep(1)
+        blocks = []
+        for q in group:
+            n += 1
+            blocks.append(_block(n, q))
+        unit = sec_head + "\n".join(blocks)
+        if size + len(unit) > LIMIT and size > 0:
+            send_message(CHAT_ID, "\n".join(chunk))
+            chunk, size = [], 0
+            time.sleep(1)
+        chunk.append(unit)
+        size += len(unit)
+    if len(chunk) > 1:
+        send_message(CHAT_ID, "\n".join(chunk))
+
+    facts = []
+    for _, group in picked:
+        for q in group[:2]:
+            facts.append(f"• {q['options'][q['correct']]} — {_ref(q)}")
+    revision = ("━━━━━━━━━━━━━━━━\nTODAY'S QUICK REVISION\n\n"
+                "5 ज़रूरी तथ्य\n" + "\n".join(facts[:5]) + "\n\n"
+                "3 कठिन प्रश्न (कल के quiz में)\n"
+                + "\n".join(f"{i}. {q['q'][:90]}" for i, q in enumerate([x for _, g in picked for x in g[2:3]][:3], 1)) + "\n\n"
+                "2 ट्रिक\n1. तत्सम भारी/संस्कृत जैसा, तद्भव बोलचाल का हल्का।\n"
+                "2. ब्याज में पहले मिश्रधन − मूलधन देखो, सूत्र की ज़रूरत नहीं पड़ती।\n\n"
+                "कल का revision प्रश्न: आज के किसी एक गलत हुए प्रश्न का सही उत्तर याद करके आना।")
+    send_message(CHAT_ID, revision[:4000])
 
 
 # ---------------------------------------------------------------- commands
