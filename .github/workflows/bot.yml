@@ -1,12 +1,13 @@
 name: UP SI bot
 
 on:
+  # Content slots are paused until Prashant approves the new content format.
+  # Uncomment these three lines to go live (times are UTC; IST = UTC+5:30):
+  #   - cron: "45 1 * * *"    # fires 07:15 UTC, bot waits for 08:00 IST quiz
+  #   - cron: "55 7 * * *"    # 13:25 IST PYQ series
+  #   - cron: "45 12 * * *"   # fires 18:15 UTC, bot waits for 19:00 IST quiz
   schedule:
-    # All times UTC (IST = UTC+5:30)
-    - cron: "45 1 * * *"    # fires 07:15 UTC, bot waits for 08:00 IST quiz
-    - cron: "55 7 * * *"    # 13:25 IST one-liners
-    - cron: "45 12 * * *"   # fires 18:15 UTC, bot waits for 19:00 IST quiz
-    - cron: "*/5 * * * *"   # command poller
+    - cron: "*/5 * * * *"     # command poller only (harmless, no posts)
   workflow_dispatch:
     inputs:
       mode:
