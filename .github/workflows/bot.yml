@@ -2,19 +2,20 @@ name: UP SI bot
 
 on:
   # Content slots are paused until Prashant approves the new content format.
-  # Uncomment these three lines to go live (times are UTC; IST = UTC+5:30):
-  #   - cron: "45 1 * * *"    # fires 07:15 UTC, bot waits for 08:00 IST quiz
+  # Uncomment to go live (UTC; IST = UTC+5:30):
+  #   - cron: "45 1 * * *"    # 07:15 UTC -> bot waits for 08:00 IST quiz
   #   - cron: "55 7 * * *"    # 13:25 IST PYQ series
-  #   - cron: "45 12 * * *"   # fires 18:15 UTC, bot waits for 19:00 IST quiz
+  #   - cron: "25 10 * * *"   # 15:55 IST -> 16:00 IST rapid fire (5 min)
+  #   - cron: "45 12 * * *"   # 18:15 UTC -> bot waits for 19:00 IST quiz
   schedule:
-    - cron: "*/5 * * * *"     # command poller only (harmless, no posts)
+    - cron: "*/5 * * * *"     # command poller only (no posts)
   workflow_dispatch:
     inputs:
       mode:
         description: "slot | poll"
         default: "slot"
       slot:
-        description: "morning | night | oneliners"
+        description: "morning | night | oneliners | rapid"
         default: "morning"
 
 permissions:
@@ -46,6 +47,8 @@ jobs:
             echo "mode=slot" >> "$GITHUB_OUTPUT"; echo "slot=night" >> "$GITHUB_OUTPUT"
           elif [ "$CRON" = "55 7 * * *" ]; then
             echo "mode=slot" >> "$GITHUB_OUTPUT"; echo "slot=oneliners" >> "$GITHUB_OUTPUT"
+          elif [ "$CRON" = "25 10 * * *" ]; then
+            echo "mode=slot" >> "$GITHUB_OUTPUT"; echo "slot=rapid" >> "$GITHUB_OUTPUT"
           else
             echo "mode=poll" >> "$GITHUB_OUTPUT"; echo "slot=" >> "$GITHUB_OUTPUT"
           fi
@@ -54,7 +57,7 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
-          WAIT_UNTIL: ${{ (github.event.schedule == '45 1 * * *' && '02:30') || (github.event.schedule == '45 12 * * *' && '13:30') || '' }}
+          WAIT_UNTIL: ${{ (github.event.schedule == '45 1 * * *' && '02:30') || (github.event.schedule == '45 12 * * *' && '13:30') || (github.event.schedule == '25 10 * * *' && '10:30') || '' }}
         run: python3 bot.py "${{ steps.what.outputs.mode }}" "${{ steps.what.outputs.slot }}"
 
       - name: Save state
