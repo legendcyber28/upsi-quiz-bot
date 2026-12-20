@@ -10,6 +10,7 @@ lives in state.json and is committed back to the repo by the workflow.
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -154,6 +155,13 @@ def post_quiz(state, qs, chat_id, count, anonymous, open_period=OPEN_PERIOD, slo
         time.sleep(1)
     if slot:
         state.setdefault("posted", {}).setdefault(str(date.today()), {})[slot] = sent
+        lines = ["✅ *Aaj ke jawab*"]
+        for i, qid in enumerate(sent, 1):
+            q = next((x for x in qs if x["id"] == qid), None)
+            if q:
+                lines.append(f"{i}. {q['options'][q['correct']]}  [{_ref(q)}]")
+        if len(lines) > 1:
+            send_message(chat_id, "\n".join(lines)[:4000])
     return sent
 
 
@@ -202,6 +210,7 @@ def _block(n, q):
 
 def slot_oneliners(state, qs):
     """Daily PYQ series: subject-wise sections, 2-4 messages, then quick revision."""
+    log = state.setdefault("notes_log", [])
     day = date.today().toordinal()
     usable = pollable(qs)
     sections = [("सामान्य हिंदी", "General Hindi"),
@@ -257,6 +266,8 @@ def slot_oneliners(state, qs):
                 "2. ब्याज में पहले मिश्रधन − मूलधन देखो, सूत्र की ज़रूरत नहीं पड़ती।\n\n"
                 "कल का revision प्रश्न: आज के किसी एक गलत हुए प्रश्न का सही उत्तर याद करके आना।")
     send_message(CHAT_ID, revision[:4000])
+    log.append({"date": str(date.today()), "slot": "series",
+                "sections": [t for t, _ in sections], "questions": n})
 
 
 def slot_rapid(state, qs):
@@ -280,6 +291,89 @@ def slot_rapid(state, qs):
         if res.get("ok"):
             state.setdefault("polls", {})[res["result"]["poll"]["id"]] = q["id"]
         time.sleep(1)
+
+
+
+# ---------------------------------------------------------------- on-demand quiz
+SUBJECTS = {
+    "hindi": "General Hindi",
+    "maths": "Numerical & Mental Ability",
+    "gk": "Law, Constitution & GK",
+    "reasoning": "Mental Aptitude & Reasoning",
+    "moolvidhi": "Law, Constitution & GK",
+}
+SUBJECT_LABEL = {
+    "hindi": "हिंदी", "maths": "Maths", "gk": "GK",
+    "reasoning": "Reasoning", "moolvidhi": "मूलविधि / संविधान",
+}
+NEG_MARK = float(os.environ.get("NEG_MARK", "0.25"))
+
+
+def send_kb(chat_id, text, rows):
+    return api("sendMessage", {"chat_id": chat_id, "text": text,
+                               "reply_markup": {"inline_keyboard": rows},
+                               "disable_web_page_preview": True})
+
+
+def answer_cb(cb_id, text=""):
+    return api("answerCallbackQuery", {"callback_query_id": cb_id, "text": text})
+
+
+def subject_pool(qs, sub):
+    pool = pollable(qs)
+    if sub == "moolvidhi":
+        return [q for q in pool if q["section"] == "Law, Constitution & GK"
+                and re.search(r"धारा|अनुच्छेद|संविधान|अधिनियम|न्याय|BNS|BNSS|BSA", q["q"])]
+    return [q for q in pool if q["section"] == SUBJECTS[sub]]
+
+
+def next_question(state, qs, uid):
+    sess = state.get("session", {}).get(uid)
+    if not sess:
+        return
+    if sess["i"] >= len(sess["ids"]):
+        wrong_list = sess.get("wrong_qs", [])
+        total = len(sess["ids"])
+        lines = [f"🏁 *Quiz khatam — {SUBJECT_LABEL[sess['sub']]}*",
+                 f"Score: *{sess['score']:.2f}* / {total}",
+                 f"Sahi: {sess['correct']} | Galat: {sess['wrong']} | Negative: -{NEG_MARK} per galat"]
+        if wrong_list:
+            lines.append("\n❌ *Galat sawaal*")
+            for qid in wrong_list[:10]:
+                q = next((x for x in qs if x["id"] == qid), None)
+                if q:
+                    lines.append(f"• {q['q'][:90]}\n  Sahi: {q['options'][q['correct']]}  [{_ref(q)}]")
+        send_message(sess["chat"], "\n".join(lines)[:4000])
+        state["session"].pop(uid, None)
+        return
+    qid = sess["ids"][sess["i"]]
+    q = next((x for x in qs if x["id"] == qid), None)
+    if not q:
+        sess["i"] += 1
+        return next_question(state, qs, uid)
+    res = send_poll(sess["chat"], q, anonymous=False, open_period=0)
+    if res.get("ok"):
+        pid = res["result"]["poll"]["id"]
+        state.setdefault("polls", {})[pid] = qid
+        state.setdefault("session_polls", {})[pid] = {"uid": uid, "qid": qid}
+    sess["i"] += 1
+
+
+def start_session(state, qs, uid, chat_id, sub, n):
+    pool = subject_pool(qs, sub)
+    if len(pool) < n:
+        send_message(chat_id, f"Is subject me sirf {len(pool)} sawaal hain, {n} nahi. Chhoti sankhya chuno.")
+        return
+    day = date.today().toordinal()
+    start = (day * 13 + len(pool)) % max(1, len(pool) - n)
+    ids = [q["id"] for q in pool[start:start + n]]
+    state.setdefault("session", {})[uid] = {
+        "sub": sub, "ids": ids, "i": 0, "score": 0.0,
+        "correct": 0, "wrong": 0, "wrong_qs": [], "chat": chat_id,
+    }
+    send_message(chat_id, f"▶️ *{SUBJECT_LABEL[sub]}* — {n} sawaal. Apne pace par karo, timer nahi. "
+                          f"Sahi +1, galat -{NEG_MARK}. End me score milega.")
+    next_question(state, qs, uid)
 
 
 # ---------------------------------------------------------------- commands
@@ -351,6 +445,27 @@ def leaderboard(state):
 
 
 def handle_update(state, qs, upd):
+    if "callback_query" in upd:
+        cb = upd["callback_query"]
+        data = cb.get("data", "")
+        uid = str(cb["from"]["id"])
+        chat_id = cb["message"]["chat"]["id"]
+        msg_id = cb["message"]["message_id"]
+        answer_cb(cb["id"])
+        if data.startswith("sub:"):
+            sub = data.split(":", 1)[1]
+            rows = [[{"text": "10", "callback_data": f"cnt:{sub}:10"},
+                     {"text": "20", "callback_data": f"cnt:{sub}:20"}],
+                    [{"text": "25", "callback_data": f"cnt:{sub}:25"},
+                     {"text": "50", "callback_data": f"cnt:{sub}:50"}]]
+            api("editMessageText", {"chat_id": chat_id, "message_id": msg_id,
+                                    "text": f"*{SUBJECT_LABEL.get(sub, sub)}* — kitne sawaal?",
+                                    "reply_markup": {"inline_keyboard": rows}})
+        elif data.startswith("cnt:"):
+            _, sub, n = data.split(":")
+            start_session(state, qs, uid, chat_id, sub, int(n))
+        return
+
     if "poll_answer" in upd:
         pa = upd["poll_answer"]
         pid = pa.get("poll_id")
@@ -358,6 +473,21 @@ def handle_update(state, qs, upd):
         if not qid:
             return
         uid = str(pa["user"]["id"])
+        sess_poll = state.get("session_polls", {}).get(pid)
+        if sess_poll and sess_poll["uid"] == uid:
+            q = next((x for x in qs if x["id"] == sess_poll["qid"]), None)
+            sess = state.get("session", {}).get(uid)
+            if q and sess:
+                chosen = pa.get("option_ids") or []
+                if chosen and chosen[0] == q["correct"]:
+                    sess["score"] += 1
+                    sess["correct"] += 1
+                else:
+                    sess["score"] -= NEG_MARK
+                    sess["wrong"] += 1
+                    sess["wrong_qs"].append(q["id"])
+                next_question(state, qs, uid)
+            return
         chosen = pa.get("option_ids") or []
         q = next((x for x in qs if x["id"] == qid), None)
         if not q or not chosen:
@@ -404,6 +534,15 @@ def handle_update(state, qs, upd):
     uid = str(user.get("id"))
     state.setdefault("names", {})[uid] = user.get("first_name") or user.get("username") or uid
     cmd = text.split()[0].split("@")[0].lower()
+
+    if cmd == "/start":
+        rows = [[{"text": "हिंदी", "callback_data": "sub:hindi"},
+                 {"text": "Maths", "callback_data": "sub:maths"}],
+                [{"text": "GK", "callback_data": "sub:gk"},
+                 {"text": "Reasoning", "callback_data": "sub:reasoning"}],
+                [{"text": "मूलविधि / संविधान", "callback_data": "sub:moolvidhi"}]]
+        send_kb(chat_id, "📚 *Quiz setup*\n\nSubject chuno, phir sawaalon ki sankhya:", rows)
+        return
 
     plain = cmd_text(cmd, user)
     if plain:
