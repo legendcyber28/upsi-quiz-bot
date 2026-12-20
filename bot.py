@@ -65,16 +65,18 @@ def send_message(chat_id, text):
     return api("sendMessage", {"chat_id": chat_id, "text": text, "disable_web_page_preview": True})
 
 
-def send_poll(chat_id, q, anonymous=False, open_period=OPEN_PERIOD):
+def send_poll(chat_id, q, anonymous=False, open_period=OPEN_PERIOD, quiz=True):
     payload = {
         "chat_id": chat_id,
         "question": q["q"][:300],
         "options": [o[:100] for o in q["options"]],
-        "type": "quiz",
-        "correct_option_id": q["correct"],
+        "type": "quiz" if quiz else "regular",
         "is_anonymous": anonymous,
         "open_period": open_period,
     }
+    if not quiz:
+        return api("sendPoll", payload)
+    payload["correct_option_id"] = q["correct"]
     expl = expl_for(q)
     tag = f" [{q['paper']}, Q{q['qno']}]"
     if len(expl) + len(tag) > 200:
@@ -336,7 +338,8 @@ def next_question(state, qs, uid):
         total = len(sess["ids"])
         lines = [f"🏁 *Quiz khatam — {SUBJECT_LABEL[sess['sub']]}*",
                  f"Score: *{sess['score']:.2f}* / {total}",
-                 f"Sahi: {sess['correct']} | Galat: {sess['wrong']} | Negative: -{NEG_MARK} per galat"]
+                 f"Sahi: {sess['correct']} | Galat: {sess['wrong']} | "
+                 + (f"Negative: -{NEG_MARK} per galat" if sess.get("neg", True) else "Negative: nahi")]
         if wrong_list:
             lines.append("\n❌ *Galat sawaal*")
             for qid in wrong_list[:10]:
@@ -351,7 +354,8 @@ def next_question(state, qs, uid):
     if not q:
         sess["i"] += 1
         return next_question(state, qs, uid)
-    res = send_poll(sess["chat"], q, anonymous=False, open_period=0)
+    res = send_poll(sess["chat"], q, anonymous=False, open_period=0,
+                    quiz=(sess.get("mode") != "test"))
     if res.get("ok"):
         pid = res["result"]["poll"]["id"]
         state.setdefault("polls", {})[pid] = qid
@@ -359,7 +363,7 @@ def next_question(state, qs, uid):
     sess["i"] += 1
 
 
-def start_session(state, qs, uid, chat_id, sub, n):
+def start_session(state, qs, uid, chat_id, sub, n, neg=True, mode="quiz"):
     pool = subject_pool(qs, sub)
     if len(pool) < n:
         send_message(chat_id, f"Is subject me sirf {len(pool)} sawaal hain, {n} nahi. Chhoti sankhya chuno.")
@@ -368,11 +372,13 @@ def start_session(state, qs, uid, chat_id, sub, n):
     start = (day * 13 + len(pool)) % max(1, len(pool) - n)
     ids = [q["id"] for q in pool[start:start + n]]
     state.setdefault("session", {})[uid] = {
-        "sub": sub, "ids": ids, "i": 0, "score": 0.0,
+        "sub": sub, "ids": ids, "i": 0, "score": 0.0, "neg": bool(neg), "mode": mode,
         "correct": 0, "wrong": 0, "wrong_qs": [], "chat": chat_id,
     }
+    neg_txt = f"galat -{NEG_MARK}" if neg else "negative marking nahi"
+    mode_txt = "Test mode: jawab end me" if mode == "test" else "Quiz mode: har sawaal par turant jawab"
     send_message(chat_id, f"▶️ *{SUBJECT_LABEL[sub]}* — {n} sawaal. Apne pace par karo, timer nahi. "
-                          f"Sahi +1, galat -{NEG_MARK}. End me score milega.")
+                          f"Sahi +1, {neg_txt}. {mode_txt}.")
     next_question(state, qs, uid)
 
 
@@ -463,7 +469,21 @@ def handle_update(state, qs, upd):
                                     "reply_markup": {"inline_keyboard": rows}})
         elif data.startswith("cnt:"):
             _, sub, n = data.split(":")
-            start_session(state, qs, uid, chat_id, sub, int(n))
+            rows = [[{"text": "Haan (-0.25 per galat)", "callback_data": f"neg:{sub}:{n}:1"}],
+                    [{"text": "Nahi, negative nahi", "callback_data": f"neg:{sub}:{n}:0"}]]
+            api("editMessageText", {"chat_id": chat_id, "message_id": msg_id,
+                                    "text": f"*{SUBJECT_LABEL.get(sub, sub)}* — {n} sawaal\nNegative marking chahiye?",
+                                    "reply_markup": {"inline_keyboard": rows}})
+        elif data.startswith("neg:"):
+            _, sub, n, neg = data.split(":")
+            rows = [[{"text": "Quiz (turant jawab)", "callback_data": f"mode:{sub}:{n}:{neg}:quiz"}],
+                    [{"text": "Test (score end me)", "callback_data": f"mode:{sub}:{n}:{neg}:test"}]]
+            api("editMessageText", {"chat_id": chat_id, "message_id": msg_id,
+                                    "text": f"*{SUBJECT_LABEL.get(sub, sub)}* — {n} sawaal\nKaise karna hai?",
+                                    "reply_markup": {"inline_keyboard": rows}})
+        elif data.startswith("mode:"):
+            _, sub, n, neg, mode = data.split(":")
+            start_session(state, qs, uid, chat_id, sub, int(n), neg=(neg == "1"), mode=mode)
         return
 
     if "poll_answer" in upd:
@@ -483,7 +503,8 @@ def handle_update(state, qs, upd):
                     sess["score"] += 1
                     sess["correct"] += 1
                 else:
-                    sess["score"] -= NEG_MARK
+                    if sess.get("neg", True):
+                        sess["score"] -= NEG_MARK
                     sess["wrong"] += 1
                     sess["wrong_qs"].append(q["id"])
                 next_question(state, qs, uid)
