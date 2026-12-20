@@ -69,3 +69,27 @@ jobs:
             git diff --cached --quiet || git commit -m "state update $(date -u +%Y-%m-%dT%H:%MZ)"
             git push || echo "push skipped"
           fi
+
+
+  poll-loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    if: github.event.schedule == '*/5 * * * *'
+    concurrency:
+      group: upsi-poller
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Long poll for commands
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: |
+          END=$((SECONDS+19800))
+          while [ $SECONDS -lt $END ]; do
+            python3 bot.py poll || true
+            sleep 2
+          done
