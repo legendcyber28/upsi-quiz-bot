@@ -74,7 +74,7 @@ jobs:
   poll-loop:
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    if: github.event.schedule == '*/5 * * * *'
+    if: github.event.schedule == '*/5 * * * *' || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'poll')
     concurrency:
       group: upsi-poller
       cancel-in-progress: false
